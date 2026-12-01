@@ -243,7 +243,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         </div>
 
         <div class="topbar__user-name">
-            Nur Syazwana
+            Muhammad Hakim Bin Yusnizam
             <div class="topbar__user-role">SPR · Pentadbir</div>
         </div>
 
@@ -282,14 +282,14 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     <i class="bi bi-trash"></i> Reset Demo Data
 </button></div>
         <div class="stats">
-          <article class="stat"><div class="stat__icon"><i class="bi bi-archive-fill"></i></div><div><div class="stat__number">1,250</div><div class="stat__label">Jumlah Fail Aktif</div><div class="stat__hint">Fail dalam penggunaan</div></div></article>
-          <article class="stat"><div class="stat__icon stat__icon--orange"><i class="bi bi-bookmark-fill"></i></div><div><div class="stat__number">850</div><div class="stat__label">Fail Tidak Aktif</div><div class="stat__hint">Dalam tempoh simpanan</div></div></article>
-          <article class="stat"><div class="stat__icon"><i class="bi bi-card-list"></i></div><div><div class="stat__number">32</div><div class="stat__label">Pinjaman Belum Selesai</div><div class="stat__hint">Perlu pemantauan</div></div></article>
-          <article class="stat"><div class="stat__icon stat__icon--red"><i class="bi bi-bank"></i></div><div><div class="stat__number">45</div><div class="stat__label">Fail Tindakan Pelupusan</div><div class="stat__hint">Semakan tahun 2026</div></div></article>
+          <article class="stat"><div class="stat__icon"><i class="bi bi-archive-fill"></i></div><div><div class="stat__number" id="dashboardActiveCount">0</div><div class="stat__label">Jilid Aktif</div><div class="stat__hint">Dalam penggunaan</div></div></article>
+          <article class="stat"><div class="stat__icon stat__icon--orange"><i class="bi bi-bookmark-fill"></i></div><div><div class="stat__number" id="dashboardInactiveCount">0</div><div class="stat__label">Jilid Tidak Aktif</div><div class="stat__hint">Dalam tempoh simpanan</div></div></article>
+          <article class="stat"><div class="stat__icon"><i class="bi bi-card-list"></i></div><div><div class="stat__number" id="dashboardLoanCount">0</div><div class="stat__label">Pinjaman Belum Selesai</div><div class="stat__hint">Jilid masih dipinjam</div></div></article>
+          <article class="stat"><div class="stat__icon stat__icon--red"><i class="bi bi-bank"></i></div><div><div class="stat__number" id="dashboardDisposalCount">0</div><div class="stat__label">Jilid Tindakan Pelupusan</div><div class="stat__hint">Hampir atau melepasi tempoh simpanan</div></div></article>
         </div>
         <div class="dashboard-grid">
           <div class="dashboard-left">
-            <section class="warning"><div class="warning__title"><span>⚠</span> Peringatan dan Tindakan</div><div class="warning__line"><span class="pill pill--orange">Perhatian</span>45 fail telah atau hampir mencapai tempoh tindakan pelupusan. <b style="color:#bd6a00"></b></div><div class="warning__line"><span class="pill">Makluman</span>32 permohonan pinjaman fail masih belum selesai.</div></section>
+            <section class="warning"><div class="warning__title"><span>⚠</span> Peringatan dan Tindakan</div><div class="warning__line"><span class="pill pill--orange">Perhatian</span>Memuatkan status pelupusan...</div><div class="warning__line"><span class="pill">Makluman</span>Memuatkan status pinjaman...</div></section>
             <section class="panel">
               <div class="panel__header">
                 <div class="panel__title"><span class="panel__title-icon">▥</span>Ringkasan Mengikut Bahagian</div>
@@ -384,6 +384,17 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     </div>
 
                     <div class="field">
+                        <label for="editPenggunaTarafFail">Taraf Fail *</label>
+                        <select id="editPenggunaTarafFail" required>
+                            <option value="Terbuka">Terbuka</option>
+                            <option value="Terhad">Terhad</option>
+                            <option value="Sulit">Sulit</option>
+                            <option value="Rahsia">Rahsia</option>
+                            <option value="Rahsia Besar">Rahsia Besar</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
                         <label>Peranan Pengguna *</label>
                         <select id="editPenggunaPeranan" required>
                             <option value="">Pilih Peranan</option>
@@ -468,9 +479,9 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                 <h3>Maklumat Fail</h3>
                 <div class="jp-form-grid">
                     <div class="field"><label>No. Fail</label><input id="naikTarafNoFailUmum" readonly></div>
-                    <div class="field"><label>Jilid</label><input id="naikTarafJilidUmum" readonly></div>
+                    <div class="field"><label>Jilid Baharu</label><input id="naikTarafJilidUmum" readonly></div>
                     <div class="field field--full"><label>Tajuk Fail *</label><input id="naikTarafTajukUmum" required></div>
-                    <div class="field"><label>Taraf Fail</label><select id="naikTarafPeringkatUmum"><option>Terbuka</option><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Rahsia Besar</option></select></div>
+                    <div class="field"><label>Taraf Fail Baharu *</label><select id="naikTarafPeringkatUmum" required><option>Terbuka</option><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Rahsia Besar</option></select></div>
                     <div class="field"><label>Sebab Kemaskini</label><select id="naikTarafSebabUmum"><option>Terima surat masuk daripada agensi dengan penandaan terperingkat</option><option>Pegawai Pengelas mengelaskan fail kepada terperingkat</option></select></div>
                     <div class="field"><label>Kategori Fail</label><input id="naikTarafKategoriUmum" value="Fail Umum" readonly></div>
                     <div class="field field--full"><label>Lokasi Fail</label><input id="naikTarafLokasiUmum"></div>
@@ -491,6 +502,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     <div class="field field--full"><label>Catatan</label><textarea id="naikTarafCatatanUmum" rows="2" placeholder="Catatan tambahan (jika ada)"></textarea></div>
                 </div>
             </div>
+            <input type="hidden" id="naikTarafJilidAsalUmum">
             <input type="hidden" id="naikTarafFailIdUmum">
         </div>
         <div class="jp-modal__footer">
@@ -537,9 +549,9 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                 <h3>Maklumat Fail</h3>
                 <div class="jp-form-grid">
                     <div class="field"><label>No. Fail</label><input id="naikTarafNoFailPeribadi" readonly></div>
-                    <div class="field"><label>Jilid</label><input id="naikTarafJilidPeribadi" readonly></div>
+                    <div class="field"><label>Jilid Baharu</label><input id="naikTarafJilidPeribadi" readonly></div>
                     <div class="field field--full"><label>Tajuk Fail *</label><input id="naikTarafTajukPeribadi" required></div>
-                    <div class="field"><label>Taraf Fail</label><select id="naikTarafPeringkatPeribadi"><option>Terbuka</option><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Rahsia Besar</option></select></div>
+                    <div class="field"><label>Taraf Fail Baharu *</label><select id="naikTarafPeringkatPeribadi" required><option>Terbuka</option><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Rahsia Besar</option></select></div>
                     <div class="field"><label>Kategori Fail</label><input id="naikTarafKategoriPeribadi" value="Fail Peribadi" readonly></div>
                     <div class="field field--full"><label>Lokasi Fail</label><input id="naikTarafLokasiPeribadi"></div>
                     <div class="field field--full"><label>Keterangan Fail</label><textarea id="naikTarafKeteranganPeribadi" rows="2"></textarea></div>
@@ -559,6 +571,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     <div class="field field--full"><label>Catatan</label><textarea id="naikTarafCatatanPeribadi" rows="2" placeholder="Catatan tambahan (jika ada)"></textarea></div>
                 </div>
             </div>
+            <input type="hidden" id="naikTarafJilidAsalPeribadi">
             <input type="hidden" id="naikTarafFailIdPeribadi">
         </div>
         <div class="jp-modal__footer">
@@ -676,6 +689,14 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     <form id="formJilidUmum">
         <div class="jp-modal__body">
             <div class="jp-form-section">
+                <h3>Maklumat Pemohon</h3>
+                <div class="jp-form-grid">
+                    <div class="field"><label for="jpNamaPemohonUmum">Nama Pegawai / Pemohon</label><input id="jpNamaPemohonUmum" readonly></div>
+                    <div class="field"><label for="jpJawatanPemohonUmum">Jawatan</label><input id="jpJawatanPemohonUmum" readonly></div>
+                    <div class="field field--full"><label for="jpBahagianPemohonUmum">Bahagian / Seksyen</label><input id="jpBahagianPemohonUmum" readonly></div>
+                </div>
+            </div>
+            <div class="jp-form-section">
                 <h3>Maklumat Fail</h3>
                 <div class="jp-form-grid">
                     <div class="field"><label for="jpTajukUmum">Tajuk</label><input id="jpTajukUmum" readonly></div>
@@ -692,11 +713,13 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         <option value="">-- Pilih Sebab Kemaskini --</option>
         <option value="Jilid Penuh">Telah Melebihi 4cm ketebalan</option>
         <option value="Penambahan Dokumen">Telah Mencapai 100 Lampiran</option>
-        <option value="Penutupan">Telah Tamat Tindakan</option>
+       <option value="Penutupan">Telah Tamat Tindakan</option>
     </select>
 </div>
-            </div>
-            
+
+            </div> <!-- END jp-form-grid -->
+        </div> <!-- END Maklumat Fail -->
+
 <div class="jp-form-section">
     <h3>Maklumat Penutupan Fail</h3>
 
@@ -738,25 +761,22 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
             <input type="date" id="jpdatelastcontentUmum" required>
         </div>
 
+        <div class="field">
+            <label for="jpTarikhPenutupanUmum">Tarikh Penutupan*</label>
+            <input type="date" id="jpTarikhPenutupanUmum" required>
+        </div>
+
     </div>
 </div>
 
-             <div class="jp-form-section">
-                <h3>Maklumat Pemohon</h3>
-                <div class="jp-form-grid">
-                    <div class="field"><label for="jpNamaPemohonUmum">Nama Pegawai / Pemohon</label><input id="jpNamaPemohonUmum" readonly></div>
-                    <div class="field"><label for="jpJawatanPemohonUmum">Jawatan</label><input id="jpJawatanPemohonUmum" readonly></div>
-                    <div class="field"><label for="jpBahagianPemohonUmum">Bahagian / Seksyen</label><input id="jpBahagianPemohonUmum" readonly></div>
-                </div>
-            </div>
             <input type="hidden" id="jpFailIdUmum">
             <input type="hidden" id="jpKategoriFailUmum">
         </div>
-        <div class="jp-modal__footer">
-            <button type="button" class="button button--light" data-close-jilid>Batal</button>
-            <button type="submit" class="button">Hantar Permohonan</button>
-        </div>
     </form>
+    <div class="jp-modal__footer">
+            <button type="button" class="button button--light" data-close-jilid>Batal</button>
+            <button type="submit" form="formJilidUmum" class="button">Hantar Permohonan</button>
+    </div>
 </dialog>
 
 <!-- DIGUNAKAN OLEH FAIL PERIBADI -->
@@ -767,6 +787,14 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     </div>
     <form id="formJilidPeribadi">
         <div class="jp-modal__body">
+            <div class="jp-form-section">
+                <h3>Maklumat Pemohon</h3>
+                <div class="jp-form-grid">
+                    <div class="field"><label for="jpNamaPemohonPeribadi">Nama Pegawai / Pemohon</label><input id="jpNamaPemohonPeribadi" readonly></div>
+                    <div class="field"><label for="jpJawatanPemohonPeribadi">Jawatan</label><input id="jpJawatanPemohonPeribadi" readonly></div>
+                    <div class="field field--full"><label for="jpBahagianPemohonPeribadi">Bahagian / Seksyen</label><input id="jpBahagianPemohonPeribadi" readonly></div>
+                </div>
+            </div>
             <div class="jp-form-section">
                 <h3>Maklumat Fail</h3>
                 <div class="jp-form-grid">
@@ -787,34 +815,30 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         <option value="Meninggal Dunia">Meninggal Dunia</option>
         <option value="Naik Taraf">Naik Taraf</option>
         <option value="Pengemaskinian Maklumat">Pembukaan Jilid Baru</option>
-    </select>
+        </select>
 </div>
-            </div>
-            <div class="jp-form-section">
-                <h3>Maklumat Penutupan Fail</h3>
+
+            </div> <!-- END jp-form-grid -->
+        </div> <!-- END Maklumat Fail -->
+
+<div class="jp-form-section">
+    <h3>Maklumat Penutupan Fail</h3>
                 <div class="jp-form-grid">
                     <div class="field"><label for="jpbilanganlampiranPeribadi">Bilangan Lampiran*</label><input id="jpbilanganlampiranPeribadi" required></div>
                     <div class="field"><label for="jpjawatanPeribadi">Jawatan*</label><select id="jpjawatanPeribadi" required><option value="">-- Pilih Jawatan --</option><option value="Pengarah">Pengarah</option><option value="Timbalan Pengarah">Timbalan Pengarah</option><option value="Ketua Penolong Pengarah">Ketua Penolong Pengarah</option><option value="Penolong Pengarah">Penolong Pengarah</option><option value="Pegawai">Pegawai</option><option value="Penolong Pegawai">Penolong Pegawai</option><option value="Pembantu Tadbir">Pembantu Tadbir</option><option value="Lain-lain">Lain-lain</option></select></div>
                     <div class="field"><label for="jpdatefirstcontentPeribadi">Tarikh Kandungan Pertama*</label> <input type="date" id="jpdatefirstcontentPeribadi" required></div>
                     <div class="field"><label for="jpdatelastcontentPeribadi">Tarikh Kandungan Terakhir*</label><input type="date" id="jpdatelastcontentPeribadi" required></div>
-                </div>
-            </div>
-             <div class="jp-form-section">
-                <h3>Maklumat Pemohon</h3>
-                <div class="jp-form-grid">
-                    <div class="field"><label for="jpNamaPemohonPeribadi">Nama Pegawai / Pemohon</label><input id="jpNamaPemohonPeribadi" readonly></div>
-                    <div class="field"><label for="jpJawatanPemohonPeribadi">Jawatan</label><input id="jpJawatanPemohonPeribadi" readonly></div>
-                    <div class="field"><label for="jpBahagianPemohonPeribadi">Bahagian / Seksyen</label><input id="jpBahagianPemohonPeribadi" readonly></div>
+                    <div class="field"><label for="jpTarikhPenutupanPeribadi">Tarikh Penutupan*</label><input type="date" id="jpTarikhPenutupanPeribadi" required></div>
                 </div>
             </div>
             <input type="hidden" id="jpFailIdPeribadi">
             <input type="hidden" id="jpKategoriFailPeribadi">
         </div>
-        <div class="jp-modal__footer">
-            <button type="button" class="button button--light" data-close-jilid>Batal</button>
-            <button type="submit" class="button">Hantar Permohonan</button>
-        </div>
     </form>
+    <div class="jp-modal__footer">
+            <button type="button" class="button button--light" data-close-jilid>Batal</button>
+            <button type="submit" form="formJilidPeribadi" class="button">Hantar Permohonan</button>
+    </div>
 </dialog>
 
 <!-- MODULE: SEJARAH PERMOHONAN -->
@@ -1133,6 +1157,16 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
     <form id="formPemindahanFail">
         <div class="jp-modal__body">
+            <!-- MAKLUMAT PEMOHON -->
+            <div class="jp-form-section">
+                <h3>Maklumat Pemohon</h3>
+                <div class="jp-form-grid">
+                    <div class="field"><label>Nama Pegawai / Pemohon</label><input readonly></div>
+                    <div class="field"><label>Jawatan</label><input readonly></div>
+                    <div class="field field--full"><label>Bahagian / Seksyen</label><input readonly></div>
+                </div>
+            </div>
+
             <!-- MAKLUMAT FAIL -->
             <div class="jp-form-section">
                 <h3>Maklumat Fail</h3>
@@ -1279,7 +1313,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     >
     <small>Diisi oleh Pentadbir sebelum mengesahkan Pembukaan Fail.</small>
 </div>
-</div><div class="approval-detail__section"><div class="field field--full"><label>Taraf Fail *</label> <select><option>Terbuka</option><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Rahsia Besar</option></select></div><div class="field field--full"><label>Kategori Fail *</label> <select><option>Umum</option><option>Peribadi</option></select><div class="approval-document"><i class="bi bi-file-earmark-pdf"></i><div><strong id="detailDocument">Dokumen sokongan.pdf</strong><span>Dokumen contoh · belum disambungkan kepada fail sebenar</span></div><span class="approval-document__type">PDF</span></div></div><div class="approval-detail__section" id="approvalActionSection"><h3><i class="bi bi-pencil-square"></i> Catatan Pentadbir</h3><textarea id="approvalRemarks" rows="3" placeholder="Masukkan catatan. Sebab penolakan wajib diisi..." class="approval-remarks"></textarea> <small class="approval-validation" id="approvalValidation" aria-live="polite"></small></div><div class="approval-history-note" id="approvalHistoryNote" hidden></div></div><div class="approval-detail__footer" id="approvalDetailActions"><button type="button" class="button button--light" data-close-approval>Tutup</button><div class="approval-detail__decision"><button type="button" class="button approval-reject" id="approvalReject"><i class="bi bi-x-circle"></i> Tolak</button> <button type="button" class="button approval-approve" id="approvalApprove"><i class="bi bi-check-circle"></i> Sahkan</button></div></div></div></section></div></section>
+</div><div class="approval-detail__section"><div class="field field--full"><label>Taraf Fail *</label> <select><option>Terbuka</option><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Rahsia Besar</option></select></div><div class="field field--full"><label>Kategori Fail *</label> <select><option>Umum</option><option>Peribadi</option></select></div></div><div class="approval-detail__section" id="approvalActionSection"><h3><i class="bi bi-pencil-square"></i> Catatan Pentadbir</h3><textarea id="approvalRemarks" rows="3" placeholder="Masukkan catatan. Sebab penolakan wajib diisi..." class="approval-remarks"></textarea> <small class="approval-validation" id="approvalValidation" aria-live="polite"></small></div><div class="approval-history-note" id="approvalHistoryNote" hidden></div></div><div class="approval-detail__footer" id="approvalDetailActions"><button type="button" class="button button--light" data-close-approval>Tutup</button><div class="approval-detail__decision"><button type="button" class="button approval-reject" id="approvalReject"><i class="bi bi-x-circle"></i> Tolak</button> <button type="button" class="button approval-approve" id="approvalApprove"><i class="bi bi-check-circle"></i> Sahkan</button></div></div></div></section></div></section>
 
 <!-- MODULE: LOG KELUAR -->
 <section class="page" id="page-keluar">
